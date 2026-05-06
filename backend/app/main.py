@@ -1,6 +1,7 @@
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from app.api.routes import ner
 from app.api.routes import users, medical_reports, auth
 from app.api.routes import appointments, medications
 from app.api.routes import chat
@@ -40,6 +41,7 @@ app.add_middleware(
 # ── Routes ────────────────────────────────────────────────────
 app.include_router(auth.router)
 app.include_router(users.router)
+app.include_router(ner.router, prefix="/ner", tags=["NER"])
 app.include_router(medical_reports.router)
 app.include_router(appointments.router)
 app.include_router(medications.router)
