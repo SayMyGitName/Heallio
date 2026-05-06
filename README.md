@@ -1,18 +1,116 @@
-# React + Vite
+🩺 Heallio
+AI-Powered Context-Aware Health Assistant
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Heallio is a hybrid medical assistant platform that combines regex-based medical vital extraction with LLM-powered intelligent health assistance to provide fast, personalized, and token-efficient healthcare interactions.
 
-Currently, two official plugins are available:
+The system is designed to minimize unnecessary LLM context usage by implementing:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+intelligent query classification,
+selective vital retrieval,
+session-based memory,
+and optimized prompt generation.
 
-## React Compiler
+🚀 Features
+📄 Upload and manage medical reports
+⚡ Regex-based vital extraction engine
+🧠 LLM-powered personalized health assistance
+🎯 Intelligent query classification
+⚡ Context-aware retrieval using O(1) lookup
+💬 Session-based conversation memory
+💸 Token-efficient prompt generation
+📅 Appointment & medication reminder support
+💧 BMI, sleep, and water tracking utilities *(In Progress)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+🏗️ System Architecture
+User Query
+   ↓
+LLM Query Classifier
+   ↓
+Identify Required Vitals
+   ↓
+Context Map (O(1) Lookup)
+   ↓
+Missing → Fetch from PostgreSQL
+   ↓
+Build Context JSON + Conversation Summary
+   ↓
+LLM Response Generation
+   ↓
+Update Session Context
 
-## Expanding the ESLint configuration
+⚙️ Tech Stack
+Frontend
+React.js
+Vite
+Tailwind CSS
+Backend
+FastAPI
+Python
+Database
+PostgreSQL
+AI/ML
+Groq LLaMA 3.1
+Regex-based NLP pipeline
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# Heallio
-Your personalized health and wellness pal !!
+🧠 Core Innovations
+🔹 Hybrid Extraction Pipeline
+
+Uses deterministic regex extraction for fast and accurate vital parsing while reducing LLM dependency.
+
+🔹 Context-Aware Retrieval
+
+Only relevant vitals are retrieved and passed to the LLM, significantly reducing token usage.
+
+🔹 O(1) Context Lookup
+
+Implements a HashMap-based context map for extremely fast session-level retrieval.
+
+🔹 Conversation Summary Memory
+
+Maintains:
+
+issues
+observations
+advice_given
+
+to provide stateful and personalized responses.
+
+📊 Optimization Achievements
+✅ Improved extraction accuracy from 12/15 → 15/15 vitals
+✅ Reduced unnecessary LLM context transfer
+✅ Faster response generation
+✅ Lower token consumption
+✅ Stateful conversations without full chat history
+
+🗂️ Project Structure
+Heallio/
+│
+├── frontend/
+├── backend/
+├── database/
+├── vital_extractor/
+├── llm_pipeline/
+├── context_manager/
+└── README.md
+
+🛠️ Installation
+Clone Repository
+git clone https://github.com/yourusername/heallio.git
+cd heallio
+
+Frontend Setup
+cd frontend
+npm install
+npm run dev
+
+Backend Setup
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --reload
+
+👨‍💻 Authors
+Satvik Mishra
+Team Heallio
+
+📜 License
+This project is developed for academic and research purposes.
