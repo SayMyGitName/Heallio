@@ -3,15 +3,21 @@ ai_env/
 .env
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 
 # Logs
-logs
+logs/
 *.log
 
-# Node (keep only if frontend exists)
+# Node / Frontend
 node_modules/
 dist/
 dist-ssr/
+.vite/
+
+# Build / cache
+.cache/
 
 # Local files
 *.local
@@ -19,10 +25,13 @@ dist-ssr/
 # Editor files
 .vscode/*
 !.vscode/extensions.json
-.idea
+.idea/
 .DS_Store
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+
+# OS files
+Thumbs.db
