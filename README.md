@@ -95,7 +95,7 @@ Heallio/
 
 🛠️ Installation
 Clone Repository
-git clone https://github.com/yourusername/heallio.git
+git clone https://github.com/SayMyGitName/heallio.git
 cd heallio
 
 Frontend Setup
